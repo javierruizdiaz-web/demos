@@ -26,7 +26,7 @@
     });
   });
 
-  // Pedir cotización: Instagram no permite mensaje prellenado, así que se copia al portapapeles
+  // Pedir cotización: abre WhatsApp con el producto ya escrito
   var toast = document.getElementById('toast');
   var tId;
   function showToast(msg) {
@@ -38,11 +38,7 @@
   document.querySelectorAll('.btn-quote').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = 'Hola, quiero cotizar: ' + btn.dataset.product;
-      var done = function () { showToast('Copiamos “' + text + '”. Pegalo en el chat de Instagram que se abre.'); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { showToast('Escribinos: “' + text + '”'); });
-      } else { showToast('Escribinos: “' + text + '”'); }
-      window.open('https://ig.me/m/javmachines', '_blank', 'noopener');
+      window.open('https://wa.me/5493735536374?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
   });
 
